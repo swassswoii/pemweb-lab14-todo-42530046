@@ -67,6 +67,24 @@ function updateSummary() {
     ).length;
 }
 
+// Lab Challenge: mengecek tugas yang terlambat
+function isOverdue(task) {
+    if (!task.due_date || Number(task.is_done) === 1) {
+        return false;
+    }
+
+    const now = new Date();
+
+    const today =
+        now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+
+    const dueDate = String(task.due_date).slice(0, 10);
+
+    return dueDate < today;
+}
+
 // Menampilkan daftar tugas
 function renderTasks() {
     const keyword = searchInput.value.toLowerCase();
@@ -90,31 +108,38 @@ function renderTasks() {
         return;
     }
 
-    taskContainer.innerHTML = filteredTasks.map(task => `
-        <div class="task-item ${Number(task.is_done) === 1 ? 'completed' : ''}">
-            <div class="task-info">
-                <h3>${escapeHTML(task.title)}</h3>
-                <p>Kategori: ${escapeHTML(task.category)}</p>
-                <p>Prioritas: ${escapeHTML(task.priority)}</p>
-                <p>Tenggat: ${escapeHTML(task.due_date || '-')}</p>
-                <p>Status: ${Number(task.is_done) === 1 ? 'Selesai' : 'Belum selesai'}</p>
+    taskContainer.innerHTML = filteredTasks.map(task => {
+        const overdue = isOverdue(task);
+
+        return `
+            <div class="task-item ${Number(task.is_done) === 1 ? 'completed' : ''} ${overdue ? 'overdue' : ''}">
+                <div class="task-info">
+                    <h3>${escapeHTML(task.title)}</h3>
+
+                    ${overdue ? '<span class="overdue-badge">TERLAMBAT</span>' : ''}
+
+                    <p>Kategori: ${escapeHTML(task.category)}</p>
+                    <p>Prioritas: ${escapeHTML(task.priority)}</p>
+                    <p>Tenggat: ${escapeHTML(task.due_date || '-')}</p>
+                    <p>Status: ${Number(task.is_done) === 1 ? 'Selesai' : 'Belum selesai'}</p>
+                </div>
+
+                <div class="task-actions">
+                    <button class="btn-edit" data-action="edit" data-id="${task.id}">
+                        Edit
+                    </button>
+
+                    <button data-action="toggle" data-id="${task.id}">
+                        ${Number(task.is_done) === 1 ? 'Batalkan' : 'Selesaikan'}
+                    </button>
+
+                    <button class="btn-delete" data-action="delete" data-id="${task.id}">
+                        Hapus
+                    </button>
+                </div>
             </div>
-
-            <div class="task-actions">
-                <button class="btn-edit" data-action="edit" data-id="${task.id}">
-                    Edit
-                </button>
-
-                <button data-action="toggle" data-id="${task.id}">
-                    ${Number(task.is_done) === 1 ? 'Batalkan' : 'Selesaikan'}
-                </button>
-
-                <button class="btn-delete" data-action="delete" data-id="${task.id}">
-                    Hapus
-                </button>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 // Menambahkan tugas baru
