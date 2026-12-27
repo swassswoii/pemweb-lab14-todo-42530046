@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Todo List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Kelola tugasmu dengan lebih teratur</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <div class="summary-card">
+                <h3>Total Tugas</h3>
+                <p id="totalTasks">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Belum Selesai</h3>
+                <p id="activeTasks">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Selesai</h3>
+                <p id="doneTasks">0</p>
+            </div>
+        </section>
+
+        <section class="task-form">
+            <h2>Tambah Tugas</h2>
+            <form id="taskForm">
+                <input type="text" id="title" placeholder="Nama tugas" required>
+
+                <select id="category">
+                    <option value="Kuliah">Kuliah</option>
+                    <option value="Praktikum">Praktikum</option>
+                    <option value="Proyek UAS">Proyek UAS</option>
+                    <option value="Pribadi">Pribadi</option>
+                </select>
+
+                <select id="priority">
+                    <option value="Tinggi">Tinggi</option>
+                    <option value="Sedang" selected>Sedang</option>
+                    <option value="Rendah">Rendah</option>
+                </select>
+
+                <input type="date" id="due_date">
+                <button type="submit">Tambah Tugas</button>
+            </form>
+        </section>
+
+        <section class="task-list">
+            <h2>Daftar Tugas</h2>
+            <input type="text" id="searchInput" placeholder="Cari tugas...">
+
+            <select id="statusFilter">
+                <option value="all">Semua Status</option>
+                <option value="active">Belum Selesai</option>
+                <option value="done">Selesai</option>
+            </select>
+
+            <div id="taskContainer"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
